@@ -1,0 +1,31 @@
+{
+  "name": "뚜달이들의 모험기: 백룡을 찾아서",
+  "short_name": "뚜달이 1권",
+  "description": "오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101a30",
+  "theme_color": "#101a30",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
