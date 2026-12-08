@@ -1,2 +1,11 @@
 # webbook-preview
-웹 도서 작업실의 승인된 시험본을 검수하는 GitHub Pages 미리보기.
+
+웹 도서 작업실(retirelab/webbook-maker)의 **엔진 시험용 견본 책** 미리보기. GPT 검수가 Edge로 여는 곳이다.
+
+- 주소: https://retirelab.github.io/webbook-preview/<견본id>/
+- **공개해도 되는 견본만** 올린다. 미공개 원고는 올리지 않는다.
+- 올리기는 Claude가 PC 복제본(`C:\dev\webbook-maker\publish\_preview`)에 커밋하고, PC 자동 push가 한다.
+
+| 견본id | 내용 | 엔진 |
+|---|---|---|
+| river-sample | 거꾸로 흐르는 강 (견본 원고) | 2판 |
