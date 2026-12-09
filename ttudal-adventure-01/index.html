@@ -2070,6 +2070,19 @@
     background: #F4F2EC;
     border-color: #36453E;
   }
+  .no-zoom-hint figure.fig-box::after { display: none !important; }
+  /* 그림 배치(D안, 12-09): 장면 = 글 폭 가득 / 글 옆 = 오른쪽 30% / 인물 = 동그랗게 / 띠 그림 = 가운데 */
+  figure.fig-box.fig-side { float: right; width: 30%; margin: 4px 0 8px 14px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+  figure.fig-box.fig-side img.fig, .mob-body figure.fig-box.fig-side img { display: block; width: 100% !important; max-width: 100% !important; max-height: none !important; height: auto; margin: 0 !important; border-radius: 8px; }
+  figure.fig-box.fig-portrait img.fig, .mob-body figure.fig-box.fig-portrait img { aspect-ratio: 1 / 1 !important; object-fit: cover; object-position: center 25%; border-radius: 50%; }
+  figure.fig-box.fig-side figcaption.cap, .mob-body figure.fig-box.fig-side figcaption.cap { text-align: center; font-size: 11px; margin-top: 4px; }
+  figure.fig-box.fig-side::after, figure.fig-box.fig-banner::after { display: none !important; }
+  figure.fig-box.fig-banner { padding: 0 !important; background: none !important; border: 0 !important; text-align: center; }
+  figure.fig-box.fig-banner img.fig, .mob-body figure.fig-box.fig-banner img { width: auto !important; max-width: 100%; margin: 0 auto; }
+  .story-book figure.fig-box.fig-scene { padding: 0 !important; background: none !important; border: 0 !important; }
+  .story-book figure.fig-box.fig-scene img.fig { border-radius: 6px; }
+  .mob-body::after, .page-body-slot::after { content: ''; display: block; clear: both; }
+  .sec-h2, .sec-h3 { clear: both; }
   .mob-body figure.fig-box::after {
     content: '눌러서 크게 보기';
     position: absolute;
@@ -2646,6 +2659,8 @@
 # 프롤로그 · 다섯 명의 용감한 친구들
 
 <p class="kicker">어디로 가든, 우리는 다섯이다.</p>
+
+<img src="img/ch01-open.jpg" class="fig">
 
 <img src="img/departure.jpg" class="fig">
 <p class="cap">모험을 떠나는 다섯 친구</p>
@@ -3270,6 +3285,8 @@
 
 <p class="kicker">아이스랜드의 추위 앞에서 마법조차 얼어붙다.</p>
 
+<img src="img/ch07-open.jpg" class="fig">
+
 <img src="img/ice-battle.jpg" class="fig">
 <p class="cap">얼음 골짜기에서 빙룡과 맞서는 친구들</p>
 
@@ -3452,6 +3469,8 @@
 
 <p class="kicker">용들의 사체, 부서진 흔적, 그리고 집을 잃은 백룡.</p>
 
+<img src="img/ch09-open.jpg" class="fig">
+
 해가 기울 무렵, 다섯 친구는 수레 하나를 끌고 거친 길을 지나고 있었다. 수레에는 얼마 전 발견한 화룡의 사체가 실려 있었다. 무거운 짐을 맡게 된 사람은 가위바위보에서 진 오뚜달이었다.
 
 "안 돼애애! 왜 또 나야!"
@@ -3559,6 +3578,8 @@
 
 <p class="kicker">아무 공격도 통하지 않는 적. 단 하나의 예외는 빛이었다.</p>
 
+<img src="img/ch10-open.jpg" class="fig">
+
 보금자리가 파괴된 뒤, 다섯 친구는 검은 그림자의 흔적을 따라 다시 황야로 나섰다. 어젯밤 내내 바람이 불었는데도, 땅에는 거대한 발톱 자국과 검게 타 버린 자국이 남아 있었다. 뚜칸은 날아올라 주변을 살피고, 현뚜달은 지면에 새겨진 흔적을 살폈다.
 
 "멀리 가지는 않았어. 오히려 우리를 기다리는 것처럼 보여."
@@ -3631,6 +3652,8 @@
 # 10장 · 신의 무기
 
 <p class="kicker">달빛 속에서 깨어난 성창.</p>
+
+<img src="img/ch11-open.jpg" class="fig">
 
 ## 다섯 갈래의 수색
 
@@ -3919,7 +3942,7 @@
 </div>
 </script>
 <script type="application/json" id="embedded-images">{}</script>
-<script type="application/json" id="book-config">{"id": "ttudal-adventure-vol1", "title": "뚜달이들의 모험기: 백룡을 찾아서", "shortName": "뚜달이 1권", "description": "오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권", "theme": {"preset": "night", "vars": {"--forest": "#263d73", "--forest-dark": "#101a30", "--canary": "#A8834A", "--canary-bright": "#D4B97A", "--canary-soft": "#F6F1E4", "--accent-soft": "#ECEFF7", "--paper": "#F7F6F2", "--ink": "#1F2230"}}, "labels": {"runningHead": "뚜달이들의 모험기: 백룡을 찾아서", "mobileHead": "뚜달이들의 모험기"}, "glossary": {"badge": "부록", "navLabel": "부록 · 등장인물과 세계관 사전", "runningTitle": "부록 · 등장인물과 세계관 사전", "toggleLabel": "인물 링크", "refTitle": "{t} 사전 보기", "coverNote": "본문에서 굵은 이름을 누르면 사전으로 이동합니다.", "linksDefaultOn": true}, "brand": {"word": "WEBBOOK", "name": "Webbook Maker", "inTitle": false}, "themeColor": "#101a30"}</script>
+<script type="application/json" id="book-config">{"id": "ttudal-adventure-vol1", "genre": "판타지 소설", "title": "뚜달이들의 모험기: 백룡을 찾아서", "shortName": "뚜달이 1권", "description": "오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권", "theme": {"preset": "night", "vars": {"--forest": "#263d73", "--forest-dark": "#101a30", "--canary": "#A8834A", "--canary-bright": "#D4B97A", "--canary-soft": "#F6F1E4", "--accent-soft": "#ECEFF7", "--paper": "#F7F6F2", "--ink": "#1F2230"}}, "labels": {"runningHead": "뚜달이들의 모험기: 백룡을 찾아서", "mobileHead": "뚜달이들의 모험기"}, "glossary": {"badge": "부록", "navLabel": "부록 · 등장인물과 세계관 사전", "runningTitle": "부록 · 등장인물과 세계관 사전", "toggleLabel": "인물 링크", "refTitle": "{t} 사전 보기", "coverNote": "본문에서 굵은 이름을 누르면 사전으로 이동합니다.", "linksDefaultOn": true}, "brand": {"word": "WEBBOOK", "name": "Webbook Maker", "inTitle": false}, "themeColor": "#101a30"}</script>
 
 <script>
 (function () {
@@ -3938,6 +3961,13 @@
     return v == null ? dflt : v;
   }
   function reEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  // 그림의 "눌러서 크게 보기" 표시: 실용서(차트·도표)는 보이고, 소설·동화·에세이 같은 이야기책은 숨긴다.
+  // 누르면 크게 보는 기능은 그대로 둔다. book.json "genre"로 정하고, "figures": {"zoomHint": true/false}로 덮어쓸 수 있다.
+  (function () {
+    const story = /소설|동화|에세이|수필|판타지|그림책|시집|novel|fiction|essay/i.test(String(bk('genre', '')));
+    if (bk('figures.zoomHint', !story) === false) document.documentElement.classList.add('no-zoom-hint');
+    if (story) document.documentElement.classList.add('story-book');
+  })();
   function tpl(s, vars) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return vars[k] != null ? vars[k] : ''; }); }
   const rawSource = document.getElementById('book-source').textContent.replace(/\r\n/g, '\n');
   let EMBEDDED_IMAGES = {};
@@ -3949,6 +3979,7 @@
   } catch (_) {}
 
   const RESOLVED_CHART_SRCS = {};
+  const IMG_SIZES = {}; // 미리 불러온 그림의 실제 크기 [가로, 세로] — 그림 배치(장면/글 옆/인물) 판단에 쓴다
 
   function resolveChartSrc(rawSrc) {
     const clean = (rawSrc || '').trim();
@@ -3965,6 +3996,25 @@
 
   function applyResolvedChartSrcs(container) {
     if (!container) return;
+    // 그림 배치(D안, 12-09): 큰 가로 그림 = 장면(글 폭 가득), 아주 긴 띠 그림 = 가운데,
+    // 그 밖의 작은·세로·정사각 그림 = 글 옆(오른쪽), 소제목 바로 뒤 그림 = 동그란 인물 그림.
+    container.querySelectorAll('figure.fig-box').forEach(function (fig) {
+      const im = fig.querySelector('img.fig');
+      if (!im) return;
+      const sz = IMG_SIZES[im.getAttribute('src') || ''];
+      if (!sz) return;
+      const w = sz[0], h = sz[1], r = w / h;
+      fig.classList.remove('fig-scene', 'fig-side', 'fig-banner', 'fig-portrait');
+      if (r >= 2.5) fig.classList.add('fig-banner');
+      else if (r >= 1.2 && w >= 600) fig.classList.add('fig-scene');
+      else {
+        fig.classList.add('fig-side');
+        const prev = fig.previousElementSibling;
+        if (prev && /(^|\s)sec-h[234](\s|$)/.test(prev.className || '')) fig.classList.add('fig-portrait');
+      }
+      im.setAttribute('width', w); im.setAttribute('height', h);
+      im.style.aspectRatio = 'auto ' + w + ' / ' + h;
+    });
     container.querySelectorAll('img[data-fallback-src]').forEach(function (img) {
       const orig = img.getAttribute('src') || '';
       if (RESOLVED_CHART_SRCS[orig]) {
@@ -5279,6 +5329,7 @@
         const img = new Image();
         let triedFb = false;
         img.onload = function () {
+          if (img.naturalWidth) IMG_SIZES[src] = [img.naturalWidth, img.naturalHeight];
           if (triedFb) RESOLVED_CHART_SRCS[src] = '../' + src;
           const isNew = Boolean(chartKey) && !seenLoadedCharts.has(chartKey);
           if (chartKey) seenLoadedCharts.add(chartKey);
