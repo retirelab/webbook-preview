@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그림 배치 견본 · 뚜달이</title>
+<style>
+body{margin:0;background:#F9F6F0;color:#2a2622;font-family:"Noto Serif KR","Nanum Myeongjo",serif;}
+.bar{position:sticky;top:0;z-index:9;background:#1d2a44;color:#fff;padding:8px 10px;font-family:sans-serif;font-size:13px}
+.bar b{display:block;margin-bottom:6px}
+.bar button{margin:2px;padding:7px 10px;border-radius:16px;border:1px solid #8aa;background:#2c3d60;color:#fff;font-size:13px}
+.bar button.on{background:#F2C94C;color:#1d2a44;border-color:#F2C94C;font-weight:700}
+.desc{font-size:12px;opacity:.85;margin-top:4px}
+main{max-width:684px;margin:0 auto;padding:16px 20px 60px;font-size:17px;line-height:1.85}
+@media(min-width:700px){main{font-size:19px}}
+h2{font-size:1.2em;margin:1.6em 0 .6em;border-bottom:1px solid #2a2622;padding-bottom:.3em}
+h3{font-size:1.05em;margin:1.4em 0 .5em}
+p{margin:0 0 .9em}
+ul{margin:0 0 .8em;padding-left:1.3em} li{margin:.2em 0}
+figure{margin:.4em 0 .9em} figure img{display:block;width:100%;height:auto;object-fit:cover;border-radius:6px}
+figcaption{font-size:.72em;color:#7b7268;margin-top:.35em;line-height:1.4}
+.clr{clear:both}
+/* 큰 장면 그림: 모든 안에서 글 폭 가득, 액자 없음 */
+figure.scene{width:100%;clear:both}
+/* A 오른쪽 어울림 */
+.A figure.side{float:right;width:40%;margin:.3em 0 .6em 1em}
+/* B 왼쪽 어울림 */
+.B figure.side{float:left;width:40%;margin:.3em 1em .6em 0}
+/* C 번갈아 */
+.C figure.side{float:right;width:40%;margin:.3em 0 .6em 1em}
+.C figure.side.alt{float:left;margin:.3em 1em .6em 0}
+/* D 작게 어울림 + 둥근 인물 사진 */
+.D figure.side{float:right;width:30%;margin:.2em 0 .5em 1em}
+.D h3 + figure.side img{border-radius:50%;aspect-ratio:1/1}
+.D figcaption{text-align:center}
+/* E 어울림 없음: 가운데, 크기 통일, 액자 없음 */
+.E figure.side{width:55%;margin:.6em auto 1em}
+.E figcaption{text-align:center}
+</style></head><body class="A">
+<div class="bar"><b>그림 배치 견본 — 버튼을 눌러 비교해 보세요</b>
+<button data-k="A" class="on">A 오른쪽 어울림</button><button data-k="B">B 왼쪽 어울림</button><button data-k="C">C 번갈아</button><button data-k="D">D 작게·둥근 인물</button><button data-k="E">E 어울림 없이 가운데</button>
+<div class="desc" id="desc"></div></div>
+<main><h2>프롤로그 · 다섯 명의 용감한 친구들</h2><p>뚜달마을의 아침은 오뚜달이 웃는 소리로 시작되곤 했다. 피자가게의 어린 사장인 그는 오늘도 바쁜 얼굴로 문을 열었다. 하지만 가게 앞을 지나는 친구에게 손을 흔들다가 금세 일하던 것을 잊어버렸다.</p><figure class="scene"><img src="../ttudal-adventure-01/img/departure.jpg"><figcaption>모험을 떠나는 다섯 친구</figcaption></figure><p>“지뚜달! 오늘 뭐 하고 놀 거야? 뀨!”</p><p>토끼 귀가 달린 하얀 후드티를 입은 지뚜달이 고개를 돌렸다. 후드 안쪽에는 토끼가 아니라 갈색 수달의 얼굴이 있었다. 가슴의 작은 당근 장식과 분홍색 주머니가 햇살을 받아 반짝였다.</p><figure class="side"><img src="../ttudal-adventure-01/img/star-village.jpg"><figcaption>별빛 아래 펼쳐진 뚜달마을</figcaption></figure><p>“아직 모르겠어. 네가 뭐 할지 정하면 같이 할래.”</p><p>“그럼 축구!”</p><p>“아까는 농구 하자며?”</p><p>“그럼 둘 다!”</p><h2>등장인물</h2><h3>오뚜달 · 장난기 많은 수달</h3><figure class="side"><img src="../ttudal-adventure-01/img/ottudal-animation.jpg"><figcaption>장난기 많은 수달 오뚜달</figcaption></figure><ul><li>웃음이 많고 장난을 좋아하는 다섯 친구의 핵심 멤버.</li><li>힘든 일도 투덜거리며 결국 해내는 타입이다.</li><li>연어초밥과 초코 케이크를 좋아한다.</li></ul><div class="clr"></div><h3>지뚜달 · 다정한 춤꾼 수달</h3><figure class="side"><img src="../ttudal-adventure-01/img/jittudal-animation.jpg"><figcaption>토끼 옷을 입은 갈색 수달 지뚜달</figcaption></figure><ul><li>친구들이 웃으면 함께 웃고, 조용한 분위기에서는 함께 차분해지는 수달.</li><li>토끼 옷을 입은 갈색 수달이다. 흰색 토끼 후드와 분홍색 주머니, 당근 장식이 특징이며, 편식을 잘 하지 않는다.</li><li>빛의 힘과 치유, 보조 역할에서 강점을 보인다.</li></ul><div class="clr"></div><h3>현뚜달 · 차분한 탐색가</h3><figure class="side"><img src="../ttudal-adventure-01/img/hyunttudal-animation.jpg"><figcaption>차분한 탐색가 현뚜달</figcaption></figure><ul><li>아주 차분하고 탐험과 탐색을 좋아하는 인물.</li><li>다섯 친구의 리더 역할을 자주 맡으며, 생각 레이더 등 판단력과 통찰력이 뛰어나다.</li><li>백룡의 진심을 처음 이해해 낸 인물이기도 하다.</li></ul><div class="clr"></div></main>
+<script>
+const D={A:'작은·세로·인물 그림은 오른쪽에 두고 글이 왼쪽으로 흐름. 큰 장면 그림은 글 폭 가득.',B:'A와 같고 그림이 왼쪽.',C:'그림마다 오른쪽·왼쪽을 번갈아.',D:'그림을 더 작게(30%). 인물 소개 그림은 동그랗게.',E:'글 옆에 두지 않고 가운데 한 줄. 크기만 통일하고 액자는 없앰.'};
+let n=0;document.querySelectorAll('figure.side').forEach(f=>{if(n++%2)f.classList.add('alt')});
+function set(k){document.body.className=k;document.querySelectorAll('.bar button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));document.getElementById('desc').textContent=D[k];}
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>set(b.dataset.k));set('A');
+</script></body></html>
