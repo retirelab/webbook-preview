@@ -3942,7 +3942,7 @@
 </div>
 </script>
 <script type="application/json" id="embedded-images">{}</script>
-<script type="application/json" id="book-config">{"id": "ttudal-adventure-vol1", "genre": "판타지 소설", "title": "뚜달이들의 모험기: 백룡을 찾아서", "shortName": "뚜달이 1권", "description": "오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권", "theme": {"preset": "night", "vars": {"--forest": "#263d73", "--forest-dark": "#101a30", "--canary": "#A8834A", "--canary-bright": "#D4B97A", "--canary-soft": "#F6F1E4", "--accent-soft": "#ECEFF7", "--paper": "#F7F6F2", "--ink": "#1F2230"}}, "labels": {"runningHead": "뚜달이들의 모험기: 백룡을 찾아서", "mobileHead": "뚜달이들의 모험기"}, "glossary": {"badge": "부록", "navLabel": "부록 · 등장인물과 세계관 사전", "runningTitle": "부록 · 등장인물과 세계관 사전", "toggleLabel": "인물 링크", "refTitle": "{t} 사전 보기", "coverNote": "본문에서 굵은 이름을 누르면 사전으로 이동합니다.", "linksDefaultOn": true}, "brand": {"word": "WEBBOOK", "name": "Webbook Maker", "inTitle": false}, "themeColor": "#101a30"}</script>
+<script type="application/json" id="book-config">{"id": "ttudal-adventure-vol1", "genre": "판타지 소설", "title": "뚜달이들의 모험기: 백룡을 찾아서", "shortName": "뚜달이 1권", "description": "오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권", "theme": {"preset": "night", "vars": {"--forest": "#263d73", "--forest-dark": "#101a30", "--canary": "#A8834A", "--canary-bright": "#D4B97A", "--canary-soft": "#F6F1E4", "--accent-soft": "#ECEFF7", "--paper": "#F7F6F2", "--ink": "#1F2230"}}, "labels": {"runningHead": "뚜달이들의 모험기: 백룡을 찾아서", "mobileHead": "뚜달이들의 모험기"}, "glossary": {"badge": "부록", "navLabel": "부록 · 등장인물과 세계관 사전", "runningTitle": "부록 · 등장인물과 세계관 사전", "toggleLabel": "인물 링크", "refTitle": "{t} 사전 보기", "coverNote": "본문에서 굵은 이름을 누르면 사전으로 이동합니다.", "linksDefaultOn": true}, "brand": {"word": "WEBBOOK", "name": "Webbook Maker", "inTitle": false}, "themeColor": "#101a30", "imageSizes": {"img/ch01-open.jpg": [849, 1200], "img/ch02-open.jpg": [849, 1200], "img/ch03-open.jpg": [849, 1200], "img/ch04-open.jpg": [849, 1200], "img/ch05-open.jpg": [849, 1200], "img/ch06-open.jpg": [849, 1200], "img/ch07-open.jpg": [849, 1200], "img/ch08-open.jpg": [849, 1200], "img/ch09-open.jpg": [849, 1200], "img/ch10-open.jpg": [849, 1200], "img/ch11-open.jpg": [849, 1200], "img/ch12-close.jpg": [849, 1200], "img/ch12-open.jpg": [849, 1200], "img/cover-vol1.jpg": [644, 1024], "img/departure.jpg": [1400, 1050], "img/fire-dragon.jpg": [1200, 900], "img/hyunttudal-animation.jpg": [800, 1131], "img/ice-battle.jpg": [1400, 1050], "img/jittudal-animation.jpg": [800, 1131], "img/moonlight-spear.jpg": [1400, 1050], "img/ottudal-animation.jpg": [800, 1131], "img/shadow-battle.jpg": [1400, 1050], "img/star-horizon.jpg": [1200, 900], "img/star-village.jpg": [1120, 840], "img/thunder-dragon.jpg": [1200, 900], "img/ttucan-animation.jpg": [800, 1131], "img/ttudolphin-animation.jpg": [800, 1131], "img/white-dragon-home.jpg": [1400, 1050], "img/white-dragon.jpg": [1200, 900]}}</script>
 
 <script>
 (function () {
@@ -4001,7 +4001,8 @@
     container.querySelectorAll('figure.fig-box').forEach(function (fig) {
       const im = fig.querySelector('img.fig');
       if (!im) return;
-      const sz = IMG_SIZES[im.getAttribute('src') || ''];
+      const srcKey = im.getAttribute('src') || '';
+      const sz = (BOOK.imageSizes && BOOK.imageSizes[srcKey]) || IMG_SIZES[srcKey]; // 조립 때 적은 크기가 먼저(저장소에 남은 옛 그림에 속지 않게)
       if (!sz) return;
       const w = sz[0], h = sz[1], r = w / h;
       fig.classList.remove('fig-scene', 'fig-side', 'fig-banner', 'fig-portrait');
