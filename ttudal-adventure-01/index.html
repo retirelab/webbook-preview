@@ -1006,28 +1006,29 @@
     font-size: 6.8pt;
     line-height: 1.42;
   }
-  .toc-live-link {
+  .toc-live-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1.5mm;
     border-bottom: 0.35pt dotted var(--rule);
     padding: 0.35mm 0.7mm;
-    cursor: pointer;
     color: var(--ink);
-    border-radius: 0.8mm;
     min-width: 0;
   }
-  .toc-live-link > span:first-child {
+  .toc-live-link { /* 링크는 장 이름 글자에만 */
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    min-width: 0;
+    cursor: pointer;
+    border-radius: 0.8mm;
   }
   .toc-live-link:hover {
     background: var(--canary-soft);
     color: var(--forest-dark);
   }
-  .toc-live-link .pg-n {
+  .toc-live-row .pg-n {
     font-family: var(--font-mono);
     font-size: 6.5pt;
     color: var(--canary);
@@ -2052,8 +2053,9 @@
   .mob-body .toc-block ul ul { font-size: 15px; color: var(--m-sub); }
   .mob-body .toc-block strong { color: var(--m-gold); }
   .mob-body .toc-live-grid { grid-template-columns: 1fr; gap: 4px; font-size: 15px; }
-  .mob-body .toc-live-link { padding: 6px 4px; color: var(--m-ink); }
-  .mob-body .toc-live-link .pg-n { font-size: 13.5px; color: var(--m-gold); }
+  .mob-body .toc-live-row { padding: 0 4px; color: var(--m-ink); }
+  .mob-body .toc-live-link { padding: 6px 2px; } /* 누르기 쉬운 높이는 글자에만 */
+  .mob-body .toc-live-row .pg-n { font-size: 13.5px; color: var(--m-gold); }
   .mob-body.refs-body ol { font-size: var(--m-box-size); line-height: 1.62; }
 
   /* Mobile Figures (100% Width + Tap to Zoom Lightbox!) */
@@ -2071,6 +2073,19 @@
     border-color: #36453E;
   }
   .no-zoom-hint figure.fig-box::after { display: none !important; }
+  /* 작은 안내 글(12-10): <p class="fine"> — 상자 없이 작고 흐리게 (그림 출처·제작 안내 등) */
+  p.fine, .toc-block p.fine, .mob-body p.fine { background: none !important; border: 0 !important; padding: 0 !important; margin: 6px 0 4px !important; font-size: 11px !important; line-height: 1.5; color: #9a9187 !important; text-align: right; font-style: normal; }
+  @media print { p.fine { font-size: 6.5pt !important; } }
+  /* 링크 공유(12-10): 안내 띠와 복사가 막혔을 때 주소 창 */
+  .share-toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 100000; max-width: 92vw; padding: 10px 16px; border-radius: 999px; background: rgba(16, 26, 48, 0.94); color: #fff; font: 600 14px/1.4 var(--font-sans, sans-serif); box-shadow: 0 6px 20px rgba(0,0,0,.3); opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .share-toast.show { opacity: 1; }
+  .share-box-wrap { position: fixed; inset: 0; z-index: 100001; background: rgba(8, 12, 24, .55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .share-box { background: #fff; color: #1f2230; width: 100%; max-width: 420px; border-radius: 14px; padding: 18px; font: 14px/1.5 var(--font-sans, sans-serif); }
+  .share-box b { display: block; font-size: 16px; margin-bottom: 8px; }
+  .share-box input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #c9cfdb; border-radius: 8px; font: 13px/1.4 monospace; }
+  .share-box p { margin: 8px 0 12px; color: #555; font-size: 13px; }
+  .share-box button { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #263d73; color: #fff; font-weight: 700; font-size: 14px; }
+  @media print { #btn-share, #mob-btn-share, .share-toast, .share-box-wrap { display: none !important; } }
   /* 그림 배치(D안, 12-09): 장면 = 글 폭 가득 / 글 옆 = 오른쪽 30% / 인물 = 동그랗게 / 띠 그림 = 가운데 */
   figure.fig-box.fig-side { float: right; width: 30%; margin: 4px 0 8px 14px !important; padding: 0 !important; background: none !important; border: 0 !important; }
   figure.fig-box.fig-side img.fig, .mob-body figure.fig-box.fig-side img { display: block; width: 100% !important; max-width: 100% !important; max-height: none !important; height: auto; margin: 0 !important; border-radius: 8px; }
@@ -2460,7 +2475,9 @@
 <style id="book-cover-image">.book-page.cover-sheet[data-chapter-id="sec-cover"], .mob-page.mob-cover[data-chapter-id="sec-cover"]{background:#07132d url("img/cover-vol1.jpg") center center / contain no-repeat !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.book-page.cover-sheet[data-chapter-id="sec-cover"] > .cover-frame, .mob-page.mob-cover[data-chapter-id="sec-cover"] > .cover-frame{opacity:0;}</style>
 <meta property="og:type" content="book">
 <meta property="og:title" content="뚜달이들의 모험기: 백룡을 찾아서">
+<meta property="og:url" content="https://retirelab.github.io/ttudal-adventure-vol1/">
 <meta property="og:description" content="오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권">
+<meta property="og:image" content="https://retirelab.github.io/ttudal-adventure-vol1/img/cover-vol1.jpg">
 </head>
 <body class="fmt-shinguk">
 
@@ -2484,6 +2501,7 @@
       <button type="button" id="btn-view-single" data-view="single">한 쪽씩</button>
       <button type="button" id="btn-view-spread" data-view="spread">두 쪽 펼침</button>
     </div>
+    <button type="button" id="btn-share" title="이 책의 주소를 복사하거나 공유합니다">링크 공유</button>
     <button type="button" id="btn-reading-mode" title="화면 크기에 맞춰 글자·줄 길이·표를 바꾸는 읽기 모드로 전환">읽기 모드</button>
     <button type="button" id="btn-ticker-toggle" class="on" title="본문 사전 링크 켜기/끄기">사전 링크: 켬</button>
     <select id="print-size" aria-label="판형 선택">
@@ -2548,6 +2566,7 @@
       <button type="button" class="mob-btn" id="mob-font-dec" aria-label="글자 작게">가−</button>
       <span id="mob-font-val" style="font-family:var(--font-mono); font-size:12px; min-width:34px; text-align:center;">17px</span>
       <button type="button" class="mob-btn" id="mob-font-inc" aria-label="글자 크게">가+</button>
+      <button type="button" class="mob-btn" id="mob-btn-share" aria-label="책 주소 공유">공유</button>
       <button type="button" class="mob-btn" id="mob-btn-settings" aria-expanded="false">설정 ▾</button>
     </div>
     <div class="mob-drawer" id="mob-drawer">
@@ -2650,7 +2669,7 @@
 - **에필로그** 새로운 운명의 시작
 - **부록** 등장인물과 세계관 사전
 
-<p class="note">이 책의 그림은 AI로 만들었습니다.</p>
+<p class="fine">이 책의 그림은 AI로 만들었습니다.</p>
 
 </div>
 
@@ -3942,7 +3961,7 @@
 </div>
 </script>
 <script type="application/json" id="embedded-images">{}</script>
-<script type="application/json" id="book-config">{"id": "ttudal-adventure-vol1", "genre": "판타지 소설", "title": "뚜달이들의 모험기: 백룡을 찾아서", "shortName": "뚜달이 1권", "description": "오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권", "theme": {"preset": "night", "vars": {"--forest": "#263d73", "--forest-dark": "#101a30", "--canary": "#A8834A", "--canary-bright": "#D4B97A", "--canary-soft": "#F6F1E4", "--accent-soft": "#ECEFF7", "--paper": "#F7F6F2", "--ink": "#1F2230"}}, "labels": {"runningHead": "뚜달이들의 모험기: 백룡을 찾아서", "mobileHead": "뚜달이들의 모험기"}, "glossary": {"badge": "부록", "navLabel": "부록 · 등장인물과 세계관 사전", "runningTitle": "부록 · 등장인물과 세계관 사전", "toggleLabel": "인물 링크", "refTitle": "{t} 사전 보기", "coverNote": "본문에서 굵은 이름을 누르면 사전으로 이동합니다.", "linksDefaultOn": true}, "brand": {"word": "WEBBOOK", "name": "Webbook Maker", "inTitle": false}, "themeColor": "#101a30", "imageSizes": {"img/ch01-open.jpg": [849, 1200], "img/ch02-open.jpg": [849, 1200], "img/ch03-open.jpg": [849, 1200], "img/ch04-open.jpg": [849, 1200], "img/ch05-open.jpg": [849, 1200], "img/ch06-open.jpg": [849, 1200], "img/ch07-open.jpg": [849, 1200], "img/ch08-open.jpg": [849, 1200], "img/ch09-open.jpg": [849, 1200], "img/ch10-open.jpg": [849, 1200], "img/ch11-open.jpg": [849, 1200], "img/ch12-close.jpg": [849, 1200], "img/ch12-open.jpg": [849, 1200], "img/cover-vol1.jpg": [644, 1024], "img/departure.jpg": [1400, 1050], "img/fire-dragon.jpg": [1200, 900], "img/hyunttudal-animation.jpg": [800, 1131], "img/ice-battle.jpg": [1400, 1050], "img/jittudal-animation.jpg": [800, 1131], "img/moonlight-spear.jpg": [1400, 1050], "img/ottudal-animation.jpg": [800, 1131], "img/shadow-battle.jpg": [1400, 1050], "img/star-horizon.jpg": [1200, 900], "img/star-village.jpg": [1120, 840], "img/thunder-dragon.jpg": [1200, 900], "img/ttucan-animation.jpg": [800, 1131], "img/ttudolphin-animation.jpg": [800, 1131], "img/white-dragon-home.jpg": [1400, 1050], "img/white-dragon.jpg": [1200, 900]}}</script>
+<script type="application/json" id="book-config">{"id": "ttudal-adventure-vol1", "genre": "판타지 소설", "title": "뚜달이들의 모험기: 백룡을 찾아서", "shortName": "뚜달이 1권", "description": "오뚜달, 지뚜달, 현뚜달, 뚜돌핀, 뚜칸이 백룡의 흔적을 쫓으며 우주와 여러 행성을 넘나드는 판타지 SF 모험 소설 제1권", "theme": {"preset": "night", "vars": {"--forest": "#263d73", "--forest-dark": "#101a30", "--canary": "#A8834A", "--canary-bright": "#D4B97A", "--canary-soft": "#F6F1E4", "--accent-soft": "#ECEFF7", "--paper": "#F7F6F2", "--ink": "#1F2230"}}, "labels": {"runningHead": "뚜달이들의 모험기: 백룡을 찾아서", "mobileHead": "뚜달이들의 모험기"}, "glossary": {"badge": "부록", "navLabel": "부록 · 등장인물과 세계관 사전", "runningTitle": "부록 · 등장인물과 세계관 사전", "toggleLabel": "인물 링크", "refTitle": "{t} 사전 보기", "coverNote": "본문에서 굵은 이름을 누르면 사전으로 이동합니다.", "linksDefaultOn": true}, "brand": {"word": "WEBBOOK", "name": "Webbook Maker", "inTitle": false}, "themeColor": "#101a30", "siteUrl": "https://retirelab.github.io/ttudal-adventure-vol1/", "imageSizes": {"img/ch01-open.jpg": [849, 1200], "img/ch02-open.jpg": [849, 1200], "img/ch03-open.jpg": [849, 1200], "img/ch04-open.jpg": [849, 1200], "img/ch05-open.jpg": [849, 1200], "img/ch06-open.jpg": [849, 1200], "img/ch07-open.jpg": [849, 1200], "img/ch08-open.jpg": [849, 1200], "img/ch09-open.jpg": [849, 1200], "img/ch10-open.jpg": [849, 1200], "img/ch11-open.jpg": [849, 1200], "img/ch12-close.jpg": [849, 1200], "img/ch12-open.jpg": [849, 1200], "img/cover-vol1.jpg": [644, 1024], "img/departure.jpg": [1400, 1050], "img/fire-dragon.jpg": [1200, 900], "img/hyunttudal-animation.jpg": [800, 1131], "img/ice-battle.jpg": [1400, 1050], "img/jittudal-animation.jpg": [800, 1131], "img/moonlight-spear.jpg": [1400, 1050], "img/ottudal-animation.jpg": [800, 1131], "img/shadow-battle.jpg": [1400, 1050], "img/star-horizon.jpg": [1200, 900], "img/star-village.jpg": [1120, 840], "img/thunder-dragon.jpg": [1200, 900], "img/ttucan-animation.jpg": [800, 1131], "img/ttudolphin-animation.jpg": [800, 1131], "img/white-dragon-home.jpg": [1400, 1050], "img/white-dragon.jpg": [1200, 900]}}</script>
 
 <script>
 (function () {
@@ -3961,6 +3980,7 @@
     return v == null ? dflt : v;
   }
   function reEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  const SHOW_COUNTS = /[?&]check=1\b/.test(location.search); // (3화면)·(12쪽)·읽기 모드 차례의 화면 번호는 검수용
   // 그림의 "눌러서 크게 보기" 표시: 실용서(차트·도표)는 보이고, 소설·동화·에세이 같은 이야기책은 숨긴다.
   // 누르면 크게 보는 기능은 그대로 둔다. book.json "genre"로 정하고, "figures": {"zoomHint": true/false}로 덮어쓸 수 있다.
   (function () {
@@ -4378,9 +4398,9 @@
       if (imgMatch) {
         const rawImgSrc = imgMatch[1];
         const src = resolveChartSrc(rawImgSrc);
-        const isAnnualFig = /-annual\.png(?:$|[?#])/i.test(rawImgSrc);
-        const figW = 1320;
-        const figH = isAnnualFig ? 480 : 580;
+        const knownSz = (BOOK.imageSizes || {})[rawImgSrc]; // 조립기가 적은 실제 크기(없으면 자리만 잡는 기본값)
+        const figW = knownSz ? knownSz[0] : 1200;
+        const figH = knownSz ? knownSz[1] : 900;
         const chartKey = rawImgSrc.replace(/^.*\//, '');
         let capHtml = '';
         let j = i + 1;
@@ -4408,6 +4428,12 @@
       }
 
       // Note paragraph
+      const fineMatch = trimmed.match(/^<p\s+class="fine">([\s\S]*?)<\/p>$/); // 작은 안내 글
+      if (fineMatch) {
+        out.push('<p class="fine">' + inlineMd(fineMatch[1]) + '</p>');
+        i++;
+        continue;
+      }
       const noteMatch = trimmed.match(/^<p\s+class="note">([\s\S]*?)<\/p>$/);
       if (noteMatch) {
         out.push('<p class="note">' + inlineMd(noteMatch[1]) + '</p>');
@@ -4473,7 +4499,7 @@
           /^<!--\s*\/?LOCK/.test(curTrim) ||
           /^<\/?div/.test(curTrim) ||
           /^<img\s+/.test(curTrim) ||
-          /^<p\s+class="(note|cap|kicker)"/.test(curTrim) ||
+          /^<p\s+class="(note|cap|kicker|fine)"/.test(curTrim) ||
           /^#{1,3}\s+/.test(cur) ||
           /^>\s*/.test(curTrim) ||
           (curTrim.startsWith('|') && i + 1 < lines.length && isTableSep(lines[i + 1])) ||
@@ -5573,6 +5599,26 @@
     return '<img class="chapter-art-image" src="' + escapeHtml(resolveChartSrc(raw)) + '" alt="' + escapeHtml(alt) + '" data-flow-id="' + ch.id + '-art-' + side + '" decoding="async">';
   }
 
+  // 차례 한 줄 = [장 이름 링크] ……… [번호]. 링크는 장 이름 글자에만 건다 — 줄의 빈 곳·번호를 누르거나 밀면 보통 화면처럼 넘어간다.
+  // 번호: 판형(쪽)은 늘, 읽기 모드(화면)는 검수(?check=1) 때만.
+  function makeTocRow(cid, label, unit) {
+    const row = document.createElement('div');
+    row.className = 'toc-live-row';
+    const link = document.createElement('span');
+    link.className = 'toc-live-link';
+    link.setAttribute('data-toc-ch-id', cid);
+    link.setAttribute('data-goto-page', '0');
+    link.textContent = label;
+    row.appendChild(link);
+    if (unit === '쪽' || SHOW_COUNTS) {
+      const n = document.createElement('span');
+      n.className = 'pg-n';
+      n.textContent = '999' + unit;
+      row.appendChild(n);
+    }
+    return row;
+  }
+
   /* ── Exact Physical-mm DOM Paginator (Screen Page == PDF Page!) ── */
   function paginateAll() {
     applyFormatClasses();
@@ -6153,11 +6199,7 @@
         while (lIdx < liveChs.length) {
           const c = liveChs[lIdx];
           const label = c.nav.indexOf('부록 ') === 0 ? c.nav.replace(' · ', ' ') : c.shortNav;
-          const linkEl = document.createElement('div');
-          linkEl.className = 'toc-live-link';
-          linkEl.setAttribute('data-toc-ch-id', c.id);
-          linkEl.setAttribute('data-goto-page', '0');
-          linkEl.innerHTML = '<span>' + escapeHtml(label) + '</span><span class="pg-n">999쪽</span>';
+          const linkEl = makeTocRow(c.id, label, '쪽');
           gridEl.appendChild(linkEl);
           if (bodyOverflows()) {
             gridEl.removeChild(linkEl);
@@ -6174,11 +6216,7 @@
           } else {
             const c = liveChs[lIdx];
             const label = c.nav.indexOf('부록 ') === 0 ? c.nav.replace(' · ', ' ') : c.shortNav;
-            const linkEl = document.createElement('div');
-            linkEl.className = 'toc-live-link';
-            linkEl.setAttribute('data-toc-ch-id', c.id);
-            linkEl.setAttribute('data-goto-page', '0');
-            linkEl.innerHTML = '<span>' + escapeHtml(label) + '</span><span class="pg-n">999쪽</span>';
+            const linkEl = makeTocRow(c.id, label, '쪽');
             gridEl.appendChild(linkEl);
             curTocBlock.appendChild(liveIdx);
             lIdx++;
@@ -6278,7 +6316,7 @@
         const cid = lnk.getAttribute('data-toc-ch-id');
         if (chPageMap[cid] !== undefined) {
           lnk.setAttribute('data-goto-page', String(chPageMap[cid]));
-          const pgn = lnk.querySelector('.pg-n');
+          const pgn = lnk.parentElement && lnk.parentElement.querySelector('.pg-n');
           if (pgn) pgn.textContent = (chPageMap[cid] + 1) + '쪽';
         }
       });
@@ -6303,7 +6341,7 @@
     chapterStarts.forEach(function (c) {
       const opt = document.createElement('option');
       opt.value = String(c.pageIdx);
-      opt.textContent = c.nav + ' (' + (c.pageIdx + 1) + '쪽)';
+      opt.textContent = c.nav + (SHOW_COUNTS ? ' (' + (c.pageIdx + 1) + '쪽)' : '');
       navSel.appendChild(opt);
     });
 
@@ -7509,11 +7547,7 @@
         while (lIdx < liveChs.length) {
           const c = liveChs[lIdx];
           const lbl = c.nav.indexOf('부록 ') === 0 ? c.nav.replace(' · ', ' ') : c.shortNav;
-          const linkEl = document.createElement('div');
-          linkEl.className = 'toc-live-link';
-          linkEl.setAttribute('data-toc-ch-id', c.id);
-          linkEl.setAttribute('data-goto-page', '0');
-          linkEl.innerHTML = '<span>' + escapeHtml(lbl) + '</span><span class="pg-n">999화면</span>';
+          const linkEl = makeTocRow(c.id, lbl, '화면');
           gridEl.appendChild(linkEl);
           if (mobOverflows()) {
             gridEl.removeChild(linkEl);
@@ -7530,11 +7564,7 @@
           } else {
             const c = liveChs[lIdx];
             const lbl = c.nav.indexOf('부록 ') === 0 ? c.nav.replace(' · ', ' ') : c.shortNav;
-            const linkEl = document.createElement('div');
-            linkEl.className = 'toc-live-link';
-            linkEl.setAttribute('data-toc-ch-id', c.id);
-            linkEl.setAttribute('data-goto-page', '0');
-            linkEl.innerHTML = '<span>' + escapeHtml(lbl) + '</span><span class="pg-n">999화면</span>';
+            const linkEl = makeTocRow(c.id, lbl, '화면');
             gridEl.appendChild(linkEl);
             curTocBlock.appendChild(liveIdx);
             lIdx++;
@@ -7624,7 +7654,7 @@
         const cid = lnk.getAttribute('data-toc-ch-id');
         if (mobChMap[cid] !== undefined) {
           lnk.setAttribute('data-goto-page', String(mobChMap[cid]));
-          const pgn = lnk.querySelector('.pg-n');
+          const pgn = lnk.parentElement && lnk.parentElement.querySelector('.pg-n');
           if (pgn) pgn.textContent = (mobChMap[cid] + 1) + '화면';
         }
       });
@@ -7643,7 +7673,7 @@
     chStarts.forEach(function (c) {
       const opt = document.createElement('option');
       opt.value = String(c.pageIdx);
-      opt.textContent = c.nav + ' (' + (c.pageIdx + 1) + '화면)';
+      opt.textContent = c.nav + (SHOW_COUNTS ? ' (' + (c.pageIdx + 1) + '화면)' : '');
       mobChapterNav.appendChild(opt);
     });
 
@@ -8704,6 +8734,58 @@
     rebuildMobileReflow('글자 크기(' + state.mobFontSize + 'px)에 맞춰 쪽을 다시 나누는 중…');
   });
 
+  // ── 링크 공유(12-10, 엔진 기본) ──
+  // 공유하는 주소 = book.json "siteUrl"(공개 주소). 없으면 지금 주소(뒤의 ?·# 뺌). 끄기: "share": false
+  function bookShareUrl() {
+    const site = String(bk('siteUrl', '') || '').trim();
+    if (/^https?:\/\//i.test(site)) return site;
+    return location.origin + location.pathname.replace(/index\.html$/i, '');
+  }
+  function showShareToast(msg) {
+    let t = document.getElementById('share-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'share-toast'; t.className = 'share-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function showShareBox(url) {
+    const w = document.createElement('div'); w.className = 'share-box-wrap';
+    w.innerHTML = '<div class="share-box" role="dialog" aria-label="책 주소"><b>책 주소</b><input type="text" readonly><p>주소를 길게 눌러(또는 Ctrl+C) 복사해서 카톡·문자에 붙여 넣으세요.</p><button type="button">닫기</button></div>';
+    const inp = w.querySelector('input'); inp.value = url;
+    w.addEventListener('click', function (e) { if (e.target === w || e.target.tagName === 'BUTTON') w.remove(); });
+    document.body.appendChild(w); inp.focus(); inp.select();
+  }
+  function copyShareUrl(url) {
+    const done = function () { showShareToast('책 주소를 복사했어요. 카톡·문자에 붙여 넣으세요.'); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done, function () { showShareBox(url); });
+    } else {
+      const ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+      ta.remove(); ok ? done() : showShareBox(url);
+    }
+  }
+  function shareBook() {
+    const url = bookShareUrl();
+    const title = String(bk('title', document.title) || document.title);
+    const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (touch && typeof navigator.share === 'function') {
+      navigator.share({ title: title, text: String(bk('description', '') || title), url: url }).catch(function (err) {
+        if (!err || err.name !== 'AbortError') copyShareUrl(url); // 독자가 공유 창을 닫은 것은 그냥 둔다
+      });
+    } else {
+      copyShareUrl(url);
+    }
+  }
+  (function () {
+    const on = bk('share', true) !== false && !bk('_ownShare', false);
+    ['btn-share', 'mob-btn-share'].forEach(function (id) {
+      const b = document.getElementById(id);
+      if (!b) return;
+      if (!on) { b.style.display = 'none'; return; }
+      b.addEventListener('click', shareBook);
+    });
+  })();
+
   document.getElementById('mob-prev').addEventListener('click', mobFlipPrev);
   document.getElementById('mob-next').addEventListener('click', mobFlipNext);
   document.getElementById('mob-btn-print-view').addEventListener('click', function () {
@@ -9146,7 +9228,7 @@
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 <script>/* 웹책: 열 때와 다시 볼 때 새 판이 있으면 자동으로 새로고침한다. 오프라인이면 아무것도 하지 않는다. */
 (function () {
-  var V = "ttudal-adventure-vol1-v8";
+  var V = "ttudal-adventure-vol1-v11-202612101755";
   var busy = false;
   function reloadNow() { location.reload(); }
   function apply(v) {
