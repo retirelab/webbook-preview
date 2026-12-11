@@ -1,0 +1,31 @@
+{
+  "name": "미래에 투자할 자본이 있는가",
+  "short_name": "미래에 투자할 자본",
+  "description": "모두가 똑똑해지는 AI 시대, 수익률이 아니라 그릇의 크기로 승부하는 평범한 직장인의 자산 철학.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1F4B3C",
+  "theme_color": "#1F4B3C",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
